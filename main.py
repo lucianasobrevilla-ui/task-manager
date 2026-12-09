@@ -29,3 +29,14 @@ def complete_task(task_id: int):
             task["completed"] = True
             return task
     raise HTTPException(status_code=404, detail="Tarea no encontrada")
+
+# Reabrir una tarea completada
+@app.put("/tasks/{task_id}/reopen")
+def reopen_task(task_id: int):
+    for task in tasks:
+        if task["id"] == task_id:
+            if not task["completed"]:
+                return {**task, "message": "La tarea ya está pendiente"}
+            task["completed"] = False
+            return task
+    raise HTTPException(status_code=404, detail="Tarea no encontrada")
